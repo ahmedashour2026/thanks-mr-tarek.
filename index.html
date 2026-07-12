@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إهداء خاص للأستاذ طارق عبد الباري</title>
+    
+    <!-- استدعاء خطوط جوجل الفخمة (Cairo و Reem Kufi) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* تصميم عام وخلفية فخمة */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background: linear-gradient(135deg, #0f0c1b, #201335, #2b1022);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        /* حاوية المحتوى الرئيسي */
+        .card-container {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 45px 35px;
+            border-radius: 28px;
+            text-align: center;
+            max-width: 600px;
+            width: 90%;
+            box-shadow: 0 25px 55px rgba(0, 0, 0, 0.55), 
+                        0 0 35px rgba(255, 105, 180, 0.15);
+            z-index: 10;
+            animation: fadeIn 1.5s ease-out;
+            position: relative;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* شاشة قفل كلمة السر */
+        #lockScreen h2 {
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            color: #ffd700;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+        }
+        .password-input {
+            width: 80%;
+            padding: 12px 20px;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            font-size: 1.2rem;
+            text-align: center;
+            outline: none;
+            margin-bottom: 15px;
+            transition: 0.3s;
+            font-family: 'Cairo', sans-serif;
+        }
+        .password-input:focus {
+            border-color: #ffd700;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+        }
+        .submit-btn {
+            padding: 12px 35px;
+            border-radius: 50px;
+            border: none;
+            background: linear-gradient(45deg, #ff4a7d, #ffd700);
+            color: #000;
+            font-size: 1.1rem;
+            font-weight: 900;
+            cursor: pointer;
+            transition: 0.3s;
+            font-family: 'Cairo', sans-serif;
+        }
+        .submit-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(255, 74, 125, 0.7);
+        }
+        .error-msg {
+            color: #ff4a7d;
+            margin-top: 10px;
+            font-size: 0.95rem;
+            display: none;
+            font-weight: 700;
+        }
+
+        /* محتوى الرسالة بعد الفتح */
+        #mainContent {
+            display: none;
+        }
+        h1 {
+            font-family: 'Cairo', sans-serif;
+            font-weight: 900;
+            font-size: 1.9rem;
+            color: #ffd700;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        
+        /* تأثير مؤشر الكتابة التلقائية */
+        #typewriter {
+            font-family: 'Cairo', sans-serif;
+            font-weight: 400;
+            font-size: 1.25rem;
+            line-height: 2;
+            color: #f0e6ff;
+            margin-bottom: 25px;
+            text-align: justify;
+            text-align-last: center;
+            display: inline-block;
+            border-left: 2px solid rgba(255,255,255,0.75);
+            animation: blinkCursor 0.75s step-end infinite;
+        }
+        
+        @keyframes blinkCursor {
+            from, to { border-color: transparent }
+            50% { border-color: #ffd700; }
+        }
+
+        .signature {
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: #ffd700;
+            margin-top: 20px;
+            text-shadow: 0 0 8px rgba(255, 215, 0, 0.4);
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+        
+        /* حقوق المطور والمصمم الفخمة جداً */
+        .developer-credit {
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.4);
+            margin-top: 35px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+        
+        /* الاسم بتأثير نيون فخم وخط كوفي */
+        .developer-credit span {
+            font-family: 'Reem Kufi', sans-serif;
+            font-weight: 700;
+            font-size: 1.4rem;
+            color: #ff4a7d;
+            background: linear-gradient(45deg, #ff4a7d, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+            margin-right: 5px;
+            text-shadow: 0 0 10px rgba(255, 74, 125, 0.3);
+        }
+
+        /* قلوب الخلفية المتحركة */
+        .heart {
+            position: absolute;
+            color: rgba(255, 105, 180, 0.4);
+            font-size: 20px;
+            animation: floatUp linear infinite;
+            bottom: -20px;
+            user-select: none;
+            pointer-events: none;
+            z-index: 1;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-105vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* الجسيمات السحرية عند اللمس */
+        .particle {
+            position: absolute;
+            pointer-events: none;
+            border-radius: 50%;
+            z-index: 9999;
+            animation: fadeParticle 1s ease-out forwards;
+        }
+        @keyframes fadeParticle {
+            0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+            100% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+        }
+
+        /* زر تشغيل الصوت في الزاوية */
+        .audio-control {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 10px;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 100;
+            font-size: 1.2rem;
+            display: none;
+            transition: 0.3s;
+        }
+        .audio-control:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.1);
+        }
+
+        /* قصاصات الحفلة الملونة المتفجرة */
+        .confetti {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            animation: confettiExplode 2.5s ease-out forwards;
+            bottom: 0;
+            z-index: 2;
+        }
+        @keyframes confettiExplode {
+            0% { transform: translate(0, 0) cubic-bezier(0.25, 0.46, 0.45, 0.94); opacity: 1; }
+            100% { transform: translate(var(--x), var(--y)) rotate(720deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- زر تحكم الصوت -->
+    <button class="audio-control" id="audioBtn" onclick="toggleAudio()">🎵</button>
+    <audio id="bgMusic" loop src=""></audio>
+
+    <!-- شاشة الحماية وطلب كلمة السر -->
+    <div class="card-container" id="lockScreen">
+        <h2>🔒 هذه الرسالة مخصصة للأستاذ الفاضل طارق عبد الباري</h2>
+        <p style="font-size: 0.95rem; color: #aaa; margin-bottom: 20px;">برجاء إدخال كلمة السر للاطلاع على محتوى الرسالة</p>
+        <input type="password" id="passInput" class="password-input" placeholder="أدخل كلمة السر هنا">
+        <br>
+        <button class="submit-btn" onclick="checkPassword()">فتح الرسالة ✨</button>
+        <div id="errorMsg" class="error-msg">كلمة السر غير صحيحة، عذراً!</div>
+    </div>
+
+    <!-- محتوى الرسالة الذكي والمطور -->
+    <div class="card-container" id="mainContent">
+        <h1>إهداء من دفعة 2026 إلى الأستاذ الفاضل / طارق عبد الباري ✨</h1>
+        
+        <div id="typewriter"></div>
+        
+        <div class="signature" id="sig">........ دفعة ٢٠٢٦ 💖</div>
+        
+        <!-- اسم المطور بتصميم فخم ومميز جداً -->
+        <div class="developer-credit" id="credit">المطور والمصمم / <span>أحمد عاشور</span></div>
+    </div>
+
+    <script>
+        const correctPassword = "2026"; 
+        const textToType = "نتقدم لك بكل الشكر والتقدير والعرفان على ما قدمته لنا من جهد وإخلاص، فقد كنت خير معلم وخير قدوة لنا. نشهد لك على حرصك علينا وتشجيعك لنا، وستظل دائماً محل شكر وتقدير وامتنان في قلوبنا. ونسأل الله أن يجزيك عنا خير الجزاء ويجعل علمك وعملك في ميزان حسناتك.";
+        
+        let index = 0;
+        let isMusicPlaying = false;
+
+        function checkPassword() {
+            const userInput = document.getElementById("passInput").value;
+            const errorMsg = document.getElementById("errorMsg");
+
+            if (userInput === correctPassword) {
+                document.getElementById("lockScreen").style.display = "none";
+                document.getElementById("mainContent").style.display = "block";
+                document.getElementById("audioBtn").style.display = "block";
+                
+                setInterval(createHeart, 300);
+                window.addEventListener('mousemove', createParticleTrail);
+                window.addEventListener('touchmove', function(e) {
+                    createParticleTrail(e.touches[0]);
+                });
+
+                setTimeout(typeWriterEffect, 500);
+            } else {
+                errorMsg.style.display = "block";
+                document.getElementById("passInput").value = "";
+            }
+        }
+
+        function typeWriterEffect() {
+            if (index < textToType.length) {
+                document.getElementById("typewriter").innerHTML += textToType.charAt(index);
+                index++;
+                setTimeout(typeWriterEffect, 45);
+            } else {
+                document.getElementById("typewriter").style.border = "none";
+                document.getElementById("sig").style.opacity = "1";
+                document.getElementById("credit").style.opacity = "1";
+                
+                for(let i=0; i<80; i++) {
+                    createConfetti();
+                }
+            }
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = Math.random() > 0.5 ? '❤️' : '💖';
+            heart.style.left = Math.random() * 100 + 'vw';
+            const size = Math.random() * 15 + 10;
+            heart.style.fontSize = size + 'px';
+            const duration = Math.random() * 4 + 4;
+            heart.style.animationDuration = duration + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, duration * 1000);
+        }
+
+        function createParticleTrail(e) {
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+            
+            const colors = ['#ffd700', '#ff4a7d', '#00f5ff', '#ff00ff', '#ffffff'];
+            particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+            
+            const size = Math.random() * 6 + 4;
+            particle.style.width = size + 'px';
+            particle.style.height = size + 'px';
+            
+            particle.style.left = e.clientX + 'px';
+            particle.style.top = e.clientY + 'px';
+            
+            particle.style.boxShadow = `0 0 10px ${particle.style.background}`;
+            
+            document.body.appendChild(particle);
+            setTimeout(() => { particle.remove(); }, 1000);
+        }
+
+        function createConfetti() {
+            const confetti = document.createElement('div');
+            confetti.classList.add('confetti');
+            
+            const colors = ['#ffd700', '#ff4a7d', '#00f5ff', '#ff00ff', '#00ff7f'];
+            confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+            
+            confetti.style.left = '50vw';
+            confetti.style.bottom = '30vh';
+            
+            const xVal = (Math.random() - 0.5) * window.innerWidth * 0.8;
+            const yVal = -(Math.random() * window.innerHeight * 0.6 + 100);
+            confetti.style.setProperty('--x', `${xVal}px`);
+            confetti.style.setProperty('--y', `${yVal}px`);
+            
+            document.body.appendChild(confetti);
+            setTimeout(() => { confetti.remove(); }, 2500);
+        }
+
+        function toggleAudio() {
+            const audio = document.getElementById("bgMusic");
+            const btn = document.getElementById("audioBtn");
+            if (!isMusicPlaying) {
+                audio.play().catch(e => console.log("تحتاج لإضافة رابط صوتي يعمل أولاً"));
+                btn.innerHTML = "⏸️";
+                isMusicPlaying = true;
+            } else {
+                audio.pause();
+                btn.innerHTML = "🎵";
+                isMusicPlaying = false;
+            }
+        }
+    </script>
+</body>
+</html>
+
